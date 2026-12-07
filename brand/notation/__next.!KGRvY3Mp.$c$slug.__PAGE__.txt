@@ -8,7 +8,7 @@ d:"/_next/static/chunks/0b54tc4pc-ctz.js"
 e:"/_next/static/chunks/3f5h555lesj96.js"
 f:"/_next/static/chunks/0177c_ias8ljn.js"
 10:"/_next/static/chunks/0yxem6sg8na1w.js"
-11:"/_next/static/chunks/178aw04ag7prk.js"
+11:"/_next/static/chunks/3eh2cckvooejf.js"
 12:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsPage"]
 13:"TabAwareTOCProvider"
 14:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11"],"$13"]
@@ -20,12 +20,12 @@ f:"/_next/static/chunks/0177c_ias8ljn.js"
 1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsDescription"]
 1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsBody"]
 1c:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11"],"Heading"]
-2e:"ViewportBoundary"
-2f:I[97367,["$4","$5"],"$2e"]
-30:"MetadataBoundary"
-31:I[97367,["$4","$5"],"$30"]
-32:"$Sreact.suspense"
-33:I[27201,["$4","$5"],"IconMark"]
+2f:"ViewportBoundary"
+30:I[97367,["$4","$5"],"$2f"]
+31:"MetadataBoundary"
+32:I[97367,["$4","$5"],"$31"]
+33:"$Sreact.suspense"
+34:I[27201,["$4","$5"],"IconMark"]
 9:X
 9:C
 a:X
@@ -39,15 +39,16 @@ a:X
 </g>
 </g>
 </svg>
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L12",null,{"toc":[{"depth":2,"url":"#brand-name-in-copy","title":"Brand Name in Copy"},{"depth":3,"url":"#usage-guidelines","title":"Usage Guidelines"},{"depth":2,"url":"#partnerships","title":"Partnerships"},{"depth":2,"url":"#space-and-alignment-logic","title":"Space and Alignment Logic"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$14","main":"$16","popover":"$17"},"footer":"$18"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Brand"}],["$","$L19",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Notation"}],["$","$L1a",null,{"className":"mb-0 text-base font-light","children":"브랜드명을 늘 같은 방식으로 표기해 FlowKat의 아이덴티티를 일관되게 지킵니다."}],null,["$","$L1b",null,{"className":"-mt-4","children":[["$","$L1c",null,{"as":"h2","id":"brand-name-in-copy","children":"Brand Name in Copy"}],"\n",["$","p",null,{"children":"국문으로 쓸 때는 '플로우캣', 영문으로 쓸 때는 'FlowKat'으로 표기합니다. 영문은 F와 K만 대문자로 쓰고 띄어 쓰지 않습니다. 법인명이 필요한 곳에는 '주식회사 플로우캣'으로 표기합니다."}],"\n",["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","A. 국문 표기",{"children":[["$","div",null,{"className":"flex aspect-[2/1] items-center justify-center rounded-doc-frame border border-cn-98 dark:border-cn-17","children":["$","span",null,{"className":"text-[2rem] font-bold text-fd-foreground","children":"플로우캣"}]}],["$","p",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":"A. 국문 표기"}]]}],["$","li","B. 영문 표기",{"children":[["$","div",null,{"className":"flex aspect-[2/1] items-center justify-center rounded-doc-frame border border-cn-98 dark:border-cn-17","children":["$","span",null,{"className":"text-[2rem] font-bold text-fd-foreground","children":"FlowKat"}]}],["$","p",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":"B. 영문 표기"}]]}]]}],"\n",["$","$L1c",null,{"as":"h3","id":"usage-guidelines","children":"Usage Guidelines"}],"\n",["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","표기 규정에 맞게 사용",{"children":[["$","div",null,{"role":"img","aria-label":"Do 표기 규정에 맞게 사용","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$1d"}}],"$L1e","$L1f"]}],"$L20","$L21","$L22"]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","\n"]}]]}],["$L28","$L29","$L2a","$L2b"],"$L2c"]}],"p":"$@2d","v":null,"s":"$a"}}]]
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L12",null,{"toc":[{"depth":2,"url":"#brand-name-in-copy","title":"Brand Name in Copy"},{"depth":3,"url":"#usage-guidelines","title":"Usage Guidelines"},{"depth":2,"url":"#partnerships","title":"Partnerships"},{"depth":2,"url":"#space-and-alignment-logic","title":"Space and Alignment Logic"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$14","main":"$16","popover":"$17"},"footer":"$18"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Brand"}],["$","$L19",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Notation"}],["$","$L1a",null,{"className":"mb-0 text-base font-light","children":"브랜드명을 늘 같은 방식으로 표기해 FlowKat의 아이덴티티를 일관되게 지킵니다."}],null,["$","$L1b",null,{"className":"-mt-4","children":[["$","$L1c",null,{"as":"h2","id":"brand-name-in-copy","children":"Brand Name in Copy"}],"\n",["$","p",null,{"children":"국문으로 쓸 때는 '플로우캣', 영문으로 쓸 때는 'FlowKat'으로 표기합니다. 영문은 F와 K만 대문자로 쓰고 띄어 쓰지 않습니다. 법인명이 필요한 곳에는 '주식회사 플로우캣'으로 표기합니다."}],"\n",["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","A. 국문 표기",{"children":[["$","div",null,{"className":"flex aspect-[2/1] items-center justify-center rounded-doc-frame border border-cn-98 dark:border-cn-17","children":["$","span",null,{"className":"text-[2rem] font-bold text-fd-foreground","children":"플로우캣"}]}],["$","p",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":"A. 국문 표기"}]]}],["$","li","B. 영문 표기",{"children":[["$","div",null,{"className":"flex aspect-[2/1] items-center justify-center rounded-doc-frame border border-cn-98 dark:border-cn-17","children":["$","span",null,{"className":"text-[2rem] font-bold text-fd-foreground","children":"FlowKat"}]}],["$","p",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":"B. 영문 표기"}]]}]]}],"\n",["$","$L1c",null,{"as":"h3","id":"usage-guidelines","children":"Usage Guidelines"}],"\n",["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","표기 규정에 맞게 사용",{"children":[["$","div",null,{"role":"img","aria-label":"Do 표기 규정에 맞게 사용","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$1d"}}],"$L1e","$L1f"]}],"$L20","$L21","$L22"]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","\n"]}]]}],["$L28","$L29","$L2a","$L2b","$L2c"],"$L2d"]}],"p":"$@2e","v":null,"s":"$a"}}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"brand/notation","s":["fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
 1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$32",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Notation — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"브랜드명을 늘 같은 방식으로 표기해 FlowKat의 아이덴티티를 일관되게 지킵니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L33","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@34","v":null,"s":"$a"}},"a":"$@35","u":"$@36","b":"KD7FroMS7W0o_LJr0RYr5"}
-41:I[97367,["$4","$5"],"OutletBoundary"]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L30",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Notation — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"브랜드명을 늘 같은 방식으로 표기해 FlowKat의 아이덴티티를 일관되게 지킵니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L34","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@35","v":null,"s":"$a"}},"a":"$@36","u":"$@37","b":"kpAEY3y5GLJEm8pRLHr5n"}
+42:I[97367,["$4","$5"],"OutletBoundary"]
 :HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
+:HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
 1e:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"","children":"Do"}]," ","표기 규정에 맞게 사용"]}]
 1f:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"국문은 '플로우캣', 영문은 'FlowKat'으로 씁니다."}]
-37:T101c7,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+38:T101c7,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-notation-guide-02-svg-notation-guide-02">
 <g id="s--brand-notation-guide-02-svg-Group">
 <path id="s--brand-notation-guide-02-svg-Vector" d="M547.023 217.113C527.967 217.113 512.465 201.611 512.465 182.555C512.465 163.5 527.967 147.998 547.023 147.998C566.078 147.998 581.58 163.5 581.58 182.555C581.58 201.611 566.078 217.113 547.023 217.113ZM547.023 149.061C528.554 149.061 513.528 164.086 513.528 182.555C513.528 201.024 528.554 216.05 547.023 216.05C565.492 216.05 580.517 201.024 580.517 182.555C580.517 164.086 565.492 149.061 547.023 149.061Z" fill="#010203"/>
@@ -92,8 +93,8 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 </g>
 </g>
 </svg>
-20:["$","li","브랜드명을 로고로 대체",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 브랜드명을 로고로 대체","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$37"}}],"$L38","$L39"]}]
-3a:T2689,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+20:["$","li","브랜드명을 로고로 대체",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 브랜드명을 로고로 대체","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$38"}}],"$L39","$L3a"]}]
+3b:T2689,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-notation-guide-03-svg-notation-guide-03">
 <circle id="s--brand-notation-guide-03-svg-Ellipse 9" cx="390.529" cy="183.879" r="37.1995" fill="white" fill-opacity="0.1" stroke-width="3.35864" stroke="#FF4E0F"/>
 <path id="s--brand-notation-guide-03-svg-Vector 8" d="M326.456 239.294C328.14 210.188 360.587 209.86 347.732 226.421C334.877 242.982 341.656 197.076 354.279 195.44" stroke-width="1.11955" stroke="#FF4E0F"/>
@@ -122,8 +123,8 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 </g>
 </g>
 </svg>
-21:["$","li","철자 변형",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 철자 변형","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$3a"}}],"$L3b","$L3c"]}]
-3d:T1107,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+21:["$","li","철자 변형",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 철자 변형","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$3b"}}],"$L3c","$L3d"]}]
+3e:T1107,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-notation-guide-04-svg-notation-guide-04">
 <path id="s--brand-notation-guide-04-svg-Ellipse 5" d="M472.479 133.68C472.479 116.184 480.458 102 490.299 102C500.141 102 508.119 116.184 508.119 133.68" stroke-width="1.97999" stroke="#FF4E0F"/>
 <g id="s--brand-notation-guide-04-svg-wordmark" data-wordmark="">
@@ -133,10 +134,10 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 <path id="s--brand-notation-guide-04-svg-Ellipse 4" d="M450.699 283.801C450.699 266.305 458.677 252.121 468.519 252.121C478.361 252.121 486.339 266.305 486.339 283.801" stroke-width="1.97999" stroke="#FF4E0F"/>
 </g>
 </svg>
-22:["$","li","띄어쓰기",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 띄어쓰기","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$3d"}}],"$L3e","$L3f"]}]
+22:["$","li","띄어쓰기",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 띄어쓰기","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$3e"}}],"$L3f","$L40"]}]
 23:["$","$L1c",null,{"as":"h2","id":"partnerships","children":"Partnerships"}]
 24:["$","p",null,{"children":"FlowKat 로고를 제휴사 로고와 함께 쓸 때는 두 브랜드가 동등하게 보이도록 배치합니다. 제휴사 로고는 FlowKat 로고 크기를 기준으로 맞추고, 두 로고 사이에는 세로 구분선(|)을 둡니다."}]
-40:T4e81,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+41:T4e81,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-notation-partnership-svg-notation-partnership">
 <g id="s--brand-notation-partnership-svg-Group">
 <path id="s--brand-notation-partnership-svg-Vector" d="M136.744 261.909C116.483 261.909 100 245.426 100 225.165C100 204.904 116.483 188.421 136.744 188.421C157.005 188.421 173.488 204.904 173.488 225.165C173.488 245.426 157.005 261.909 136.744 261.909ZM136.744 189.551C117.107 189.551 101.129 205.527 101.129 225.165C101.129 244.803 117.107 260.78 136.744 260.78C156.382 260.78 172.358 244.803 172.358 225.165C172.358 205.527 156.382 189.551 136.744 189.551Z" fill="#010203"/>
@@ -185,25 +186,26 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 </g>
 </g>
 </svg>
-25:["$","div",null,{"className":"not-prose my-doc-content","children":["$","div",null,{"role":"img","aria-label":"FlowKat 로고와 제휴사 로고 병기 예시","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$40"}}]}]
+25:["$","div",null,{"className":"not-prose my-doc-content","children":["$","div",null,{"role":"img","aria-label":"FlowKat 로고와 제휴사 로고 병기 예시","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$41"}}]}]
 26:["$","$L1c",null,{"as":"h2","id":"space-and-alignment-logic","children":"Space and Alignment Logic"}]
 27:["$","p",null,{"children":"두 로고 모두 최소 여백(Clear Space)을 지킵니다. 제휴사 로고는 FlowKat 로고의 높이를 기준선으로 삼아 크기를 맞춥니다."}]
 28:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
-29:["$","script","script-0",{"src":"/_next/static/chunks/0177c_ias8ljn.js","async":true}]
-2a:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
-2b:["$","script","script-2",{"src":"/_next/static/chunks/178aw04ag7prk.js","async":true}]
-2c:["$","$L41",null,{"children":["$","$32",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-36:true
+29:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
+2a:["$","script","script-0",{"src":"/_next/static/chunks/0177c_ias8ljn.js","async":true}]
+2b:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
+2c:["$","script","script-2",{"src":"/_next/static/chunks/3eh2cckvooejf.js","async":true}]
+2d:["$","$L42",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@43"}]}]
+37:true
 a:300
-38:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","브랜드명을 로고로 대체"]}]
-39:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"문장 안의 브랜드명을 로고 이미지로 바꿔 쓰지 않습니다."}]
-3b:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","철자 변형"]}]
-3c:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"'플로우켓', 'flowkat', 'FlowCat'처럼 글자나 대소문자를 바꾸지 않습니다."}]
-3e:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","띄어쓰기"]}]
-3f:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"'플로우 캣', 'Flow Kat'처럼 띄어 쓰지 않습니다."}]
-42:null
+39:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","브랜드명을 로고로 대체"]}]
+3a:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"문장 안의 브랜드명을 로고 이미지로 바꿔 쓰지 않습니다."}]
+3c:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","철자 변형"]}]
+3d:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"'플로우켓', 'flowkat', 'FlowCat'처럼 글자나 대소문자를 바꾸지 않습니다."}]
+3f:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","띄어쓰기"]}]
+40:["$","p",null,{"className":"mt-doc-caption-title text-doc-caption-text text-caption-sub","children":"'플로우 캣', 'Flow Kat'처럼 띄어 쓰지 않습니다."}]
+43:null
 a:C
-35:0
+36:0
 8:"$undefined"
-34:"$undefined"
-2d:"$undefined"
+35:"$undefined"
+2e:"$undefined"
