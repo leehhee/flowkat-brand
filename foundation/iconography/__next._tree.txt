@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/0b7r4d6d2sju_.css","style"]
-:HL["/_next/static/chunks/1c-6wmht4kuz3.css","style"]
+:HL["/_next/static/chunks/2kz2asoj80sml.css","style"]
 :HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
 :HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
 :HL["/foundation/cards/iconography.svg","image"]
@@ -7,4 +7,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"foundation/iconography","s":["fonts"]},"h":65600,"c":"$Q3"}]]
 1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
-0:{"b":"LMYDrwC58pqrnACmZPx2v","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"Vcg3EFOgnBR9JkOs98ScG","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
