@@ -2,7 +2,9 @@
 :HL["/_next/static/chunks/1t48ug_n71sw3.css","style"]
 :HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
 :HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
+:HL["/components/cards/period-select.svg","image"]
+:HL["/components/cards/period-select-dark.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"components/period-select","s":["fonts"]},"h":65600,"c":"$Q3"}]]
 1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
-0:{"b":"ylNh25YtLCFNLcejXzp-4","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"TSQ-XRSLTp7baj3J44Zna","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
