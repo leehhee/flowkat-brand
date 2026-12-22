@@ -1,14 +1,14 @@
 3:"$Sreact.fragment"
-4:"/_next/static/chunks/3as-e2yreem0r.js"
-5:"/_next/static/chunks/0kz1l7xa6bjjs.js"
+4:"/_next/static/chunks/3o1p8vz2bf44v.js"
+5:"/_next/static/chunks/29e5rujuqfs6k.js"
 6:I[39756,["$4","$5"],"default"]
 7:I[37457,["$4","$5"],"default"]
-c:"/_next/static/chunks/28aodm_e80qha.js"
-d:"/_next/static/chunks/0b54tc4pc-ctz.js"
+c:"/_next/static/chunks/179oct0pb5vqc.js"
+d:"/_next/static/chunks/2zbk86_jqfyzs.js"
 e:"/_next/static/chunks/3f5h555lesj96.js"
-f:"/_next/static/chunks/2s77k2_u6emtv.js"
-10:"/_next/static/chunks/0yxem6sg8na1w.js"
-11:"/_next/static/chunks/1m95_7gzfslaa.js"
+f:"/_next/static/chunks/1cad3wr80mbal.js"
+10:"/_next/static/chunks/1ox071q8zpnia.js"
+11:"/_next/static/chunks/0yxem6sg8na1w.js"
 12:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsPage"]
 13:"TabAwareTOCProvider"
 14:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11"],"$13"]
@@ -79,7 +79,7 @@ a:X
 b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L12",null,{"toc":[{"depth":2,"url":"#primary-logo","title":"Primary Logo"},{"depth":2,"url":"#secondary-logo","title":"Secondary Logo"},{"depth":2,"url":"#logo-types","title":"Logo Types"},{"depth":2,"url":"#usage-guidelines","title":"Usage Guidelines"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$14","main":"$16","popover":"$17"},"footer":"$18"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Brand"}],["$","$L19",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Logos"}],["$","$L1a",null,{"className":"mb-0 text-base font-light","children":"FlowKat 로고의 구성과 형태, 올바른 사용 규정을 안내합니다."}],null,["$","$L1b",null,{"className":"-mt-4","children":[["$","$L1c",null,{"as":"h2","id":"primary-logo","children":"Primary Logo"}],"\n",["$","p",null,{"children":"Primary 로고는 심볼과 워드마크를 결합한 기본형입니다. 정해진 형태와 규정에 맞게 쓰고, 로고 둘레의 최소 공간(Clear Space)에 다른 매체나 그래픽 요소가 들어오지 않도록 합니다."}],"\n",["$","figure",null,{"className":"not-prose my-doc-content","children":[["$","div",null,{"role":"img","aria-label":"FlowKat Primary 로고 구성: 심볼과 워드마크","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$1d"}}],"$undefined"]}],"\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28"]}]]}],["$L29","$L2a","$L2b","$L2c","$L2d"],"$L2e"]}],"p":"$@2f","v":null,"s":"$a"}}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"brand/logos","s":["fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
 1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L31",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$34",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Logos — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"FlowKat 로고의 구성과 형태, 올바른 사용 규정을 안내합니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L35","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@36","v":null,"s":"$a"}},"a":"$@37","u":"$@38","b":"CLeqCGwKgIYv_MrzYmxoW"}
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L31",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$34",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Logos — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"FlowKat 로고의 구성과 형태, 올바른 사용 규정을 안내합니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L35","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@36","v":null,"s":"$a"}},"a":"$@37","u":"$@38","b":"ylNh25YtLCFNLcejXzp-4"}
 4d:I[97367,["$4","$5"],"OutletBoundary"]
 :HL["/brand/logos/logo/symbol-orange.svg","image"]
 :HL["/brand/logos/logo/symbol-black.svg","image"]
@@ -291,12 +291,12 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 </clipPath>
 </defs>
 </svg>
-28:["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","비율 변형",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 비율 변형","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$3f"}}],"$L40","$L41"]}],"$L42","$L43","$L44","$L45","$L46","$L47","$L48","$L49","$L4a","$L4b","$L4c"]}]
+28:["$","ul",null,{"className":"not-prose my-doc-content grid grid-cols-1 gap-doc-card min-[640px]:grid-cols-2","children":[["$","li","비율 변형",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 비율 변형","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$3f"}}],"$L40","$L41"]}],"$L42","$L43","$L44","$L45","$L46","$L47","$L48","$L49","$L4a","$L4b","$L4c"]}]
 29:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
 2a:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
-2b:["$","script","script-0",{"src":"/_next/static/chunks/2s77k2_u6emtv.js","async":true}]
-2c:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
-2d:["$","script","script-2",{"src":"/_next/static/chunks/1m95_7gzfslaa.js","async":true}]
+2b:["$","script","script-0",{"src":"/_next/static/chunks/1cad3wr80mbal.js","async":true}]
+2c:["$","script","script-1",{"src":"/_next/static/chunks/1ox071q8zpnia.js","async":true}]
+2d:["$","script","script-2",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
 2e:["$","$L4d",null,{"children":["$","$34",null,{"name":"Next.MetadataOutlet","children":"$@4e"}]}]
 38:true
 a:300
@@ -391,7 +391,7 @@ a:300
 </g>
 </g>
 </svg>
-42:["$","li","심볼과 워드마크 위치 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 심볼과 워드마크 위치 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$50"}}],"$L51","$L52"]}]
+42:["$","li","심볼과 워드마크 위치 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 심볼과 워드마크 위치 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$50"}}],"$L51","$L52"]}]
 53:T32dc,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-03-svg-dont-03">
 <g id="s--brand-logos-usage-dont-03-svg-Group">
@@ -435,7 +435,7 @@ a:300
 </g>
 </g>
 </svg>
-43:["$","li","심볼 크기 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 심볼 크기 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$53"}}],"$L54","$L55"]}]
+43:["$","li","심볼 크기 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 심볼 크기 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$53"}}],"$L54","$L55"]}]
 56:T3743,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-04-svg-dont-04">
 <g id="s--brand-logos-usage-dont-04-svg-Frame 1409">
@@ -482,7 +482,7 @@ a:300
 </g>
 </g>
 </svg>
-44:["$","li","규정에 없는 조합",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 규정에 없는 조합","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$56"}}],"$L57","$L58"]}]
+44:["$","li","규정에 없는 조합",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 규정에 없는 조합","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$56"}}],"$L57","$L58"]}]
 59:T294c,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-05-svg-dont-05">
 <g id="s--brand-logos-usage-dont-05-svg-Frame 1410">
@@ -521,7 +521,7 @@ a:300
 </g>
 </g>
 </svg>
-45:["$","li","다른 서체로 대체",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 다른 서체로 대체","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$59"}}],"$L5a","$L5b"]}]
+45:["$","li","다른 서체로 대체",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 다른 서체로 대체","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$59"}}],"$L5a","$L5b"]}]
 5c:T3560,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-06-svg-dont-06" clip-path="url(#s--brand-logos-usage-dont-06-svg-clip0_252_863)">
 <g id="s--brand-logos-usage-dont-06-svg-Group 15">
@@ -577,7 +577,7 @@ a:300
 </clipPath>
 </defs>
 </svg>
-46:["$","li","지면 가장자리 배치",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 지면 가장자리 배치","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$5c"}}],"$L5d","$L5e"]}]
+46:["$","li","지면 가장자리 배치",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 지면 가장자리 배치","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$5c"}}],"$L5d","$L5e"]}]
 5f:T32f6,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-07-svg-dont-07">
 <g id="s--brand-logos-usage-dont-07-svg-Group 12">
@@ -623,7 +623,7 @@ a:300
 </g>
 </g>
 </svg>
-47:["$","li","색상 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 색상 변경","className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$5f"}}],"$L60","$L61"]}]
+47:["$","li","색상 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 색상 변경","className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$5f"}}],"$L60","$L61"]}]
 62:T422b,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-08-svg-dont-08">
 <g id="s--brand-logos-usage-dont-08-svg-Group 12">
@@ -685,7 +685,7 @@ a:300
 </g>
 </g>
 </svg>
-48:["$","li","라인으로 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 라인으로 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$62"}}],"$L63","$L64"]}]
+48:["$","li","라인으로 변경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 라인으로 변경","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$62"}}],"$L63","$L64"]}]
 65:T3399,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-09-svg-dont-09">
 <g id="s--brand-logos-usage-dont-09-svg-Group 12">
@@ -732,7 +732,7 @@ a:300
 </g>
 </g>
 </svg>
-49:["$","li","도형 안에 배치",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 도형 안에 배치","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$65"}}],"$L66","$L67"]}]
+49:["$","li","도형 안에 배치",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 도형 안에 배치","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$65"}}],"$L66","$L67"]}]
 68:T365a,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-10-svg-dont-10">
 <g id="s--brand-logos-usage-dont-10-svg-Group 12" filter="url(#s--brand-logos-usage-dont-10-svg-filter0_d_252_967)">
@@ -790,7 +790,7 @@ a:300
 </filter>
 </defs>
 </svg>
-4a:["$","li","효과 적용",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 효과 적용","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$68"}}],"$L69","$L6a"]}]
+4a:["$","li","효과 적용",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 효과 적용","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$68"}}],"$L69","$L6a"]}]
 6b:T348c,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-11-svg-dont-11" clip-path="url(#s--brand-logos-usage-dont-11-svg-clip0_252_1002)">
 <rect width="900" height="450" fill="#4D4E4F"/>
@@ -843,7 +843,7 @@ a:300
 </clipPath>
 </defs>
 </svg>
-4b:["$","li","식별이 어려운 배경색",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 식별이 어려운 배경색","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$6b"}}],"$L6c","$L6d"]}]
+4b:["$","li","식별이 어려운 배경색",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 식별이 어려운 배경색","className":"doc-svg-wordmark rounded-doc-frame border border-cn-98 dark:border-cn-17 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$6b"}}],"$L6c","$L6d"]}]
 6e:T589d,<svg viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
 <g id="s--brand-logos-usage-dont-12-svg-dont-12" clip-path="url(#s--brand-logos-usage-dont-12-svg-clip0_252_1074)">
 <rect width="900" height="450" fill="white"/>
@@ -969,7 +969,7 @@ a:300
 </clipPath>
 </defs>
 </svg>
-4c:["$","li","복잡한 배경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 복잡한 배경","className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 aspect-[2/1] w-full","dangerouslySetInnerHTML":{"__html":"$6e"}}],"$L6f","$L70"]}]
+4c:["$","li","복잡한 배경",{"children":[["$","div",null,{"role":"img","aria-label":"Don't 복잡한 배경","className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 w-full","style":{"aspectRatio":"2/1"},"dangerouslySetInnerHTML":{"__html":"$6e"}}],"$L6f","$L70"]}]
 4e:null
 a:C
 51:["$","h3",null,{"className":"mt-doc-caption text-doc-caption-title text-fd-foreground","children":[["$","span",null,{"className":"text-brand-accent-orange","children":"Don't"}]," ","심볼과 워드마크 위치 변경"]}]
