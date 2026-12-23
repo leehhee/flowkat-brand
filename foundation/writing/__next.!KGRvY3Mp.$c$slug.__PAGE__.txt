@@ -1,74 +1,77 @@
 3:"$Sreact.fragment"
-4:"/_next/static/chunks/3o1p8vz2bf44v.js"
-5:"/_next/static/chunks/29e5rujuqfs6k.js"
+4:"/_next/static/chunks/3v8bc3cq6lgvd.js"
+5:"/_next/static/chunks/0xqj3ma00-kr8.js"
 6:I[39756,["$4","$5"],"default"]
 7:I[37457,["$4","$5"],"default"]
-c:"/_next/static/chunks/179oct0pb5vqc.js"
+c:"/_next/static/chunks/0rb0c27bd_ibf.js"
 d:"/_next/static/chunks/2zbk86_jqfyzs.js"
 e:"/_next/static/chunks/3f5h555lesj96.js"
-f:"/_next/static/chunks/1cad3wr80mbal.js"
-10:"/_next/static/chunks/1ox071q8zpnia.js"
-11:"/_next/static/chunks/0yxem6sg8na1w.js"
-12:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsPage"]
-13:"TabAwareTOCProvider"
-14:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11"],"$13"]
-15:"SiteTableOfContents"
-16:I[57116,["$4","$5","$c","$d","$e","$f","$10","$11"],"$15"]
-17:I[63669,["$4","$5","$c","$d","$e","$f","$10","$11"],"TOCPopover"]
-18:I[71164,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsFooter"]
-19:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsTitle"]
-1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsDescription"]
-1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11"],"DocsBody"]
-1c:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11"],"Heading"]
-38:"ViewportBoundary"
-39:I[97367,["$4","$5"],"$38"]
-3a:"MetadataBoundary"
-3b:I[97367,["$4","$5"],"$3a"]
-3c:"$Sreact.suspense"
-3d:I[27201,["$4","$5"],"IconMark"]
+f:"/_next/static/chunks/3jgffytzl6y75.js"
+10:"/_next/static/chunks/0yxem6sg8na1w.js"
+11:"/_next/static/chunks/3ll2p_-coc783.js"
+12:"/_next/static/chunks/2yz7kobfbgqpi.js"
+13:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsPage"]
+14:"TabAwareTOCProvider"
+15:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$14"]
+16:"SiteTableOfContents"
+17:I[57116,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$16"]
+18:I[63669,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"TOCPopover"]
+19:I[71164,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsFooter"]
+1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsTitle"]
+1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsDescription"]
+1c:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsBody"]
+1d:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"Heading"]
+3b:"ViewportBoundary"
+3c:I[97367,["$4","$5"],"$3b"]
+3d:"MetadataBoundary"
+3e:I[97367,["$4","$5"],"$3d"]
+3f:"$Sreact.suspense"
+40:I[27201,["$4","$5"],"IconMark"]
 :HL["/foundation/cards/writing.svg","image"]
 :HL["/foundation/cards/writing-dark.svg","image"]
 9:X
 9:C
 a:X
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L12",null,{"toc":[{"depth":2,"url":"#familiar-words","title":"Familiar Words"},{"depth":2,"url":"#honorifics","title":"Honorifics"},{"depth":2,"url":"#numbers","title":"Numbers"},{"depth":2,"url":"#abbreviations","title":"Abbreviations"},{"depth":2,"url":"#positive-sentences","title":"Positive Sentences"},{"depth":2,"url":"#active-sentences","title":"Active Sentences"},{"depth":2,"url":"#user-actions","title":"User Actions"},{"depth":2,"url":"#focus-on-one-purpose","title":"Focus on One Purpose"},{"depth":2,"url":"#exclamation-marks","title":"Exclamation Marks"},{"depth":2,"url":"#periods","title":"Periods"},{"depth":2,"url":"#status-labels","title":"Status Labels"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$14","main":"$16","popover":"$17"},"footer":"$18"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Foundation"}],["$","$L19",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Writing"}],["$","$L1a",null,{"className":"mb-0 text-base font-light","children":"FlowKat의 글은 짧고 명확하게 씁니다."}],null,["$","$L1b",null,{"className":"-mt-4","children":["\n",["$","div",null,{"className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 overflow-hidden not-prose mb-8 aspect-[1.9/1] w-full md:mb-10","children":[["$","img",null,{"src":"/foundation/cards/writing.svg","alt":"","aria-hidden":true,"className":"size-full object-cover dark:hidden"}],["$","img",null,{"src":"/foundation/cards/writing-dark.svg","alt":"","aria-hidden":true,"className":"hidden size-full dark:block object-cover"}]]}],"\n",["$","p",null,{"children":"FlowKat 화면의 글을 같은 규칙으로 씁니다."}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":"짧고 명확하게 씁니다. 불필요한 말을 빼서 다른 뜻으로 읽히지 않게 합니다."}],"\n",["$","li",null,{"children":"'~습니다'로 끝맺습니다."}],"\n"]}],"\n",["$","$L1c",null,{"as":"h2","id":"familiar-words","children":"Familiar Words"}],"\n",["$","p",null,{"children":"딱딱한 한자어는 피하고 익숙한 말로 씁니다."}],"\n",["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"연결할 수 없습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"연결 불가 상태입니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}],"\n",["$","p",null,{"children":"에러 메시지는 무엇이 잘못됐는지 먼저 쓰고, 필요하면 해결 방법을 한 문장 덧붙입니다."}],"\n",["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"에이전트에 연결할 수 없습니다. 네트워크를 확인하세요.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"Error 500 / unknown error","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}],"\n",["$","$L1c",null,{"as":"h2","id":"honorifics","children":"Honorifics"}],"\n",["$","p",null,{"children":"\"~하시\", \"~께서\" 같은 존칭은 쓰지 않습니다. 안내는 \"~하세요\"로 씁니다."}],"\n",["$","$L1c",null,{"as":"h2","id":"numbers","children":"Numbers"}],"\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30"]}]]}],["$L31","$L32","$L33","$L34","$L35"],"$L36"]}],"p":"$@37","v":null,"s":"$a"}}]]
-2:[["children",{"s":{"n":"slug","t":"c","k":"foundation/writing","s":["fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"toc":[{"depth":2,"url":"#familiar-words","title":"Familiar Words"},{"depth":2,"url":"#honorifics","title":"Honorifics"},{"depth":2,"url":"#numbers","title":"Numbers"},{"depth":2,"url":"#abbreviations","title":"Abbreviations"},{"depth":2,"url":"#positive-sentences","title":"Positive Sentences"},{"depth":2,"url":"#active-sentences","title":"Active Sentences"},{"depth":2,"url":"#user-actions","title":"User Actions"},{"depth":2,"url":"#focus-on-one-purpose","title":"Focus on One Purpose"},{"depth":2,"url":"#exclamation-marks","title":"Exclamation Marks"},{"depth":2,"url":"#periods","title":"Periods"},{"depth":2,"url":"#status-labels","title":"Status Labels"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$15","main":"$17","popover":"$18"},"footer":"$19"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Foundation"}],["$","$L1a",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Writing"}],["$","$L1b",null,{"className":"mb-0 text-base font-light","children":"FlowKat의 글은 짧고 명확하게 씁니다."}],null,["$","$L1c",null,{"className":"-mt-4","children":["\n",["$","div",null,{"className":"rounded-doc-frame border border-cn-98 dark:border-cn-17 dark:bg-cn-20 overflow-hidden not-prose mb-8 aspect-[1.9/1] w-full md:mb-10","children":[["$","img",null,{"src":"/foundation/cards/writing.svg","alt":"","aria-hidden":true,"className":"size-full object-cover dark:hidden"}],["$","img",null,{"src":"/foundation/cards/writing-dark.svg","alt":"","aria-hidden":true,"className":"hidden size-full dark:block object-cover"}]]}],"\n",["$","p",null,{"children":"FlowKat 화면의 글을 같은 규칙으로 씁니다."}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":"짧고 명확하게 씁니다. 불필요한 말을 빼서 다른 뜻으로 읽히지 않게 합니다."}],"\n",["$","li",null,{"children":"'~습니다'로 끝맺습니다."}],"\n"]}],"\n",["$","$L1d",null,{"as":"h2","id":"familiar-words","children":"Familiar Words"}],"\n",["$","p",null,{"children":"딱딱한 한자어는 피하고 익숙한 말로 씁니다."}],"\n",["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"연결할 수 없습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"연결 불가 상태입니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}],"\n",["$","p",null,{"children":"에러 메시지는 무엇이 잘못됐는지 먼저 쓰고, 필요하면 해결 방법을 한 문장 덧붙입니다."}],"\n",["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"에이전트에 연결할 수 없습니다. 네트워크를 확인하세요.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"Error 500 / unknown error","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}],"\n",["$","$L1d",null,{"as":"h2","id":"honorifics","children":"Honorifics"}],"\n",["$","p",null,{"children":"\"~하시\", \"~께서\" 같은 존칭은 쓰지 않습니다. 안내는 \"~하세요\"로 씁니다."}],"\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32"]}]]}],["$L33","$L34","$L35","$L36","$L37","$L38"],"$L39"]}],"p":"$@3a","v":null,"s":"$a"}}]]
+2:[["children",{"s":{"n":"slug","t":"c","k":"foundation/writing","s":["blocks-view","fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
 1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L39",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L3b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Writing — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"FlowKat의 글은 짧고 명확하게 씁니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L3d","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@3e","v":null,"s":"$a"}},"a":"$@3f","u":"$@40","b":"TSQ-XRSLTp7baj3J44Zna"}
-41:I[97367,["$4","$5"],"OutletBoundary"]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L3c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L3e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Writing — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"FlowKat의 글은 짧고 명확하게 씁니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L40","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@41","v":null,"s":"$a"}},"a":"$@42","u":"$@43","b":"gEWg-V8IpYbqyyOJb03hj"}
+44:I[97367,["$4","$5"],"OutletBoundary"]
 :HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
 :HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
-1d:["$","p",null,{"children":"수는 아라비아 숫자로 씁니다."}]
-1e:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"조건에 맞는 서비스 12개를 표시합니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"조건에 맞는 서비스 열두 개를 표시합니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
-1f:["$","$L1c",null,{"as":"h2","id":"abbreviations","children":"Abbreviations"}]
-20:["$","p",null,{"children":"내부 약어는 쓰지 않습니다. 표준 용어(CPU, TPS, 트랜잭션)는 그대로 씁니다."}]
-21:["$","$L1c",null,{"as":"h2","id":"positive-sentences","children":"Positive Sentences"}]
-22:["$","p",null,{"children":"같은 내용이면 긍정문으로 씁니다."}]
-23:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"숫자만 입력할 수 있습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"문자는 입력할 수 없습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
-24:["$","$L1c",null,{"as":"h2","id":"active-sentences","children":"Active Sentences"}]
-25:["$","p",null,{"children":"능동문으로 씁니다."}]
-26:["$","$L1c",null,{"as":"h2","id":"user-actions","children":"User Actions"}]
-27:["$","p",null,{"children":"처리, 완료 같은 말 대신 한 일을 씁니다."}]
-28:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"대시보드를 저장했습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"대시보드 저장이 완료되었습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"알림 규칙을 삭제했습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"알림 규칙 삭제 처리가 완료되었습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
-29:["$","$L1c",null,{"as":"h2","id":"focus-on-one-purpose","children":"Focus on One Purpose"}]
-2a:["$","p",null,{"children":"문장 하나에는 내용 하나만 담습니다."}]
-2b:["$","$L1c",null,{"as":"h2","id":"exclamation-marks","children":"Exclamation Marks"}]
-2c:["$","p",null,{"children":"느낌표는 쓰지 않습니다."}]
-2d:["$","$L1c",null,{"as":"h2","id":"periods","children":"Periods"}]
-2e:["$","p",null,{"children":"제목, 버튼, 메뉴, 라벨에는 마침표를 찍지 않고, 문장으로 된 안내에만 찍습니다."}]
-2f:["$","$L1c",null,{"as":"h2","id":"status-labels","children":"Status Labels"}]
-30:["$","p",null,{"children":"상태값은 화면마다 정한 표기를 그대로 씁니다."}]
-31:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
-32:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
-33:["$","script","script-0",{"src":"/_next/static/chunks/1cad3wr80mbal.js","async":true}]
-34:["$","script","script-1",{"src":"/_next/static/chunks/1ox071q8zpnia.js","async":true}]
-35:["$","script","script-2",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
-36:["$","$L41",null,{"children":["$","$3c",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-40:true
+1e:["$","$L1d",null,{"as":"h2","id":"numbers","children":"Numbers"}]
+1f:["$","p",null,{"children":"수는 아라비아 숫자로 씁니다."}]
+20:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"조건에 맞는 서비스 12개를 표시합니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"조건에 맞는 서비스 열두 개를 표시합니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+21:["$","$L1d",null,{"as":"h2","id":"abbreviations","children":"Abbreviations"}]
+22:["$","p",null,{"children":"내부 약어는 쓰지 않습니다. 표준 용어(CPU, TPS, 트랜잭션)는 그대로 씁니다."}]
+23:["$","$L1d",null,{"as":"h2","id":"positive-sentences","children":"Positive Sentences"}]
+24:["$","p",null,{"children":"같은 내용이면 긍정문으로 씁니다."}]
+25:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":"숫자만 입력할 수 있습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"문자는 입력할 수 없습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+26:["$","$L1d",null,{"as":"h2","id":"active-sentences","children":"Active Sentences"}]
+27:["$","p",null,{"children":"능동문으로 씁니다."}]
+28:["$","$L1d",null,{"as":"h2","id":"user-actions","children":"User Actions"}]
+29:["$","p",null,{"children":"처리, 완료 같은 말 대신 한 일을 씁니다."}]
+2a:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"✅ Do","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"❌ Don't","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"대시보드를 저장했습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"대시보드 저장이 완료되었습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"알림 규칙을 삭제했습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"알림 규칙 삭제 처리가 완료되었습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+2b:["$","$L1d",null,{"as":"h2","id":"focus-on-one-purpose","children":"Focus on One Purpose"}]
+2c:["$","p",null,{"children":"문장 하나에는 내용 하나만 담습니다."}]
+2d:["$","$L1d",null,{"as":"h2","id":"exclamation-marks","children":"Exclamation Marks"}]
+2e:["$","p",null,{"children":"느낌표는 쓰지 않습니다."}]
+2f:["$","$L1d",null,{"as":"h2","id":"periods","children":"Periods"}]
+30:["$","p",null,{"children":"제목, 버튼, 메뉴, 라벨에는 마침표를 찍지 않고, 문장으로 된 안내에만 찍습니다."}]
+31:["$","$L1d",null,{"as":"h2","id":"status-labels","children":"Status Labels"}]
+32:["$","p",null,{"children":"상태값은 화면마다 정한 표기를 그대로 씁니다."}]
+33:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
+34:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
+35:["$","script","script-0",{"src":"/_next/static/chunks/3jgffytzl6y75.js","async":true}]
+36:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
+37:["$","script","script-2",{"src":"/_next/static/chunks/3ll2p_-coc783.js","async":true}]
+38:["$","script","script-3",{"src":"/_next/static/chunks/2yz7kobfbgqpi.js","async":true}]
+39:["$","$L44",null,{"children":["$","$3f",null,{"name":"Next.MetadataOutlet","children":"$@45"}]}]
+43:true
 a:300
-42:null
+45:null
 a:C
-3f:0
+42:0
 8:"$undefined"
-3e:"$undefined"
-37:"$undefined"
+41:"$undefined"
+3a:"$undefined"
