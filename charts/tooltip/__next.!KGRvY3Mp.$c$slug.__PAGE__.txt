@@ -1,0 +1,394 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0ufxpcqb0jajx.js"
+5:"/_next/static/chunks/0y09lt3o38dae.js"
+6:I[39756,["$4","$5"],"default"]
+7:I[37457,["$4","$5"],"default"]
+c:"/_next/static/chunks/37vshdvduz6xc.js"
+d:"/_next/static/chunks/2zbk86_jqfyzs.js"
+e:"/_next/static/chunks/3f5h555lesj96.js"
+f:"/_next/static/chunks/1cad3wr80mbal.js"
+10:"/_next/static/chunks/0yxem6sg8na1w.js"
+11:"/_next/static/chunks/30u3a3d25cejy.js"
+12:"/_next/static/chunks/0q0ka__-8nizz.js"
+13:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsPage"]
+14:"TabAwareTOCProvider"
+15:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$14"]
+16:"SiteTableOfContents"
+17:I[57116,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$16"]
+18:I[63669,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"TOCPopover"]
+19:I[71164,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsFooter"]
+1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsTitle"]
+1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsDescription"]
+1c:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsBody"]
+1d:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"Heading"]
+1e:I[20222,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"ChartPreviewBox"]
+30:"ViewportBoundary"
+31:I[97367,["$4","$5"],"$30"]
+32:"MetadataBoundary"
+33:I[97367,["$4","$5"],"$32"]
+34:"$Sreact.suspense"
+35:I[27201,["$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+1f:T8a2,import { cn } from "@/components/fk/utils";
+
+// Figma Component / DataDisplay / Chart_Tooltip(4282:42416, 2026-12-23) — 차트에 마우스를 올리면 나오는 값 정보.
+// bg/tooltip(라이트·다크 모두 cn-20이라 글자는 원색 변수 그대로), 모서리 4, padding 4, 세로 gap 4.
+// - 시각: number/xs-light(Roboto Light 10/12), Palette/Cool Neutral/60
+// - 계열 줄(사이 4): 이름 label/xs-light(Pretendard Light 10), Cool Neutral/97 · 값 Roboto Bold 10, 계열 색(오늘 graph/comparison-02, 어제 Cool Neutral/60)
+//   Figma는 이름과 값 사이를 고정 간격(58·53)으로 띄웠는데, 숫자 자릿수가 바뀌어도 값이 오른쪽 끝에 맞게 양 끝 정렬로 옮김.
+// - color: 계열 색(CSS 색). indicator가 없으면 값 글자를, 있으면 이름 앞 네모(8×8)를 그 색으로 칠한다. 네모가 있으면 값은 Cool Neutral/97.
+export type ChartTooltipRow = { label: string; value: string | number; valueClassName?: string; color?: string };
+
+export function ChartTooltip({
+  time,
+  rows,
+  indicator = false,
+  className,
+}: {
+  time?: string;
+  rows: ChartTooltipRow[];
+  indicator?: boolean;
+  className?: string;
+}) {
+  return (
+    <div role="tooltip" className={cn("inline-flex min-w-24.75 flex-col gap-1 rounded-[4px] bg-bg-tooltip p-1", className)}>
+      {time && <span className="type-number-xs-light whitespace-nowrap text-cn-60">{time}</span>}
+      <div className="flex flex-col gap-1">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-center justify-between gap-4">
+            <span className="flex items-center gap-1 type-label-xs-light whitespace-nowrap text-cn-97">
+              {indicator && <span className="size-2 shrink-0 rounded-[2px]" style={{ background: row.color }} />}
+              {row.label}
+            </span>
+            <span
+              className={cn("font-numeric text-[10px] leading-3 font-bold whitespace-nowrap", row.valueClassName ?? (indicator ? "text-cn-97" : "text-cn-60"))}
+              style={indicator ? undefined : { color: row.color }}
+            >
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}20:T956,"use client";
+
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+
+import { ChartLegend, CURSOR, formatNumber, GRID, MARGIN, tooltipContent, X_AXIS, Y_AXIS, type ChartSeries } from "@/components/fk/charts/chart-theme";
+
+// 시간에 따른 변화를 선으로 보여 준다. fill을 켜면 선 아래를 채운다(영역 차트를 따로 두지 않는다).
+// 먼저 적은 계열이 맨 위에 그려지고, 툴팁과 범례에서도 먼저 나온다. 부모의 높이를 채운다.
+export function LineChart({
+  data,
+  xKey,
+  series,
+  fill = false,
+  unit,
+  date,
+  tooltipIndicator = false,
+  tooltipIndex,
+}: {
+  data: Record<string, string | number | null>[];
+  xKey: string;
+  series: ChartSeries[];
+  fill?: boolean;
+  unit?: string;
+  // 툴팁의 시각 앞에 붙는 날짜(예: 2026-03-17)
+  date?: string;
+  // 툴팁 이름 앞에 계열 색 네모를 붙인다
+  tooltipIndicator?: boolean;
+  // 툴팁을 늘 열어 둘 자리(0부터). 문서처럼 툴팁을 보여 줄 때만 쓴다
+  tooltipIndex?: number;
+}) {
+  return (
+    <div className="flex size-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={MARGIN}>
+            <CartesianGrid {...GRID} />
+            <XAxis dataKey={xKey} {...X_AXIS} />
+            <YAxis tickFormatter={formatNumber} {...Y_AXIS} />
+            <Tooltip
+              isAnimationActive={false}
+              cursor={CURSOR}
+              active={tooltipIndex === undefined ? undefined : true}
+              defaultIndex={tooltipIndex}
+              content={tooltipContent({ series, unit, date, indicator: tooltipIndicator })}
+            />
+            {[...series].reverse().map((s) => (
+              <Area
+                key={s.key}
+                dataKey={s.key}
+                type="linear"
+                stroke={s.color}
+                strokeWidth={s.width ?? 2}
+                fill={fill ? s.color : "none"}
+                fillOpacity={0.2}
+                activeDot={{ r: 4, fill: s.color, stroke: "var(--background)", strokeWidth: 2 }}
+                isAnimationActive={false}
+              />
+            ))}
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+      {series.length > 1 && <ChartLegend series={series} />}
+    </div>
+  );
+}21:Tc12,import type { ReactNode } from "react";
+
+import { ChartTooltip } from "@/components/fk/charts/ChartTooltip";
+
+// Recharts 차트(Line·Bar·Pie·Radial)가 같이 쓰는 기준. 값은 Figma Chart_Background·Chart_GridLine 원본과 같다.
+// 다른 차트 라이브러리를 쓸 때도 이 색·굵기·글자를 그대로 맞춘다.
+
+// 계열: key = 데이터에서 읽을 이름, color = 토큰 변수. 툴팁과 범례는 적은 순서대로 나온다.
+// tooltipColor: 툴팁 값 글자색이 선 색과 다를 때(Figma 툴팁의 어제 값 = Cool Neutral/60)
+export type ChartSeries = { key: string; label: string; color: string; width?: number; tooltipColor?: string };
+
+// 축 글자: number/xs-light(Roboto Light 10), text/subtle. 축 선과 눈금은 그리지 않는다.
+export const AXIS = {
+  axisLine: false,
+  tickLine: false,
+  tick: { fill: "var(--text-subtle)", fontFamily: "var(--font-numeric)", fontSize: 10, fontWeight: 300 },
+} as const;
+export const X_AXIS = { ...AXIS, tickMargin: 6, height: 20, minTickGap: 8 } as const;
+export const Y_AXIS = { ...AXIS, tickMargin: 4, width: 36, tickCount: 5 } as const;
+
+// 가로 격자선: border/faint, 0.5px
+export const GRID = { vertical: false, stroke: "var(--border-faint)", strokeWidth: 0.5 } as const;
+export const MARGIN = { top: 8, right: 8, bottom: 0, left: 0 } as const;
+
+// 마우스가 있는 자리의 세로 안내선: border/subtle, 1px
+export const CURSOR = { stroke: "var(--border-subtle)", strokeWidth: 1, fill: "none" } as const;
+
+export const formatNumber = (value: number) => value.toLocaleString("ko-KR");
+
+// Recharts <Tooltip content={…}>에 넣는 우리 툴팁
+// date를 주면 축 이름 앞에 날짜를 붙인다(Figma 툴팁 "2026-03-17 14:20:00")
+export function tooltipContent({ series, unit = "", indicator, date }: { series: ChartSeries[]; unit?: string; indicator?: boolean; date?: string }) {
+  return function Content({ active, label, payload }: { active?: boolean; label?: ReactNode; payload?: readonly { dataKey?: unknown; value?: unknown }[] }) {
+    if (!active || !payload?.length) return null;
+    return (
+      <ChartTooltip
+        time={date ? `${date} ${label}:00` : String(label)}
+        indicator={indicator}
+        rows={series.map((s) => {
+          const value = payload.find((p) => p.dataKey === s.key)?.value;
+          return { label: s.label, color: indicator ? s.color : (s.tooltipColor ?? s.color), value: typeof value === "number" ? `${formatNumber(value)}${unit}` : "-" };
+        })}
+      />
+    );
+  };
+}
+
+// 범례: 네모 8 + 이름(label/xs-light 10 대신 읽기 쉬운 body/sm). 계열이 둘 이상일 때만 쓴다.
+export function ChartLegend({ series }: { series: ChartSeries[] }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-2">
+      {series.map((s) => (
+        <li key={s.key} className="flex items-center gap-1.5 text-xs font-light text-text-subtle">
+          <span className="size-2 shrink-0 rounded-[2px]" style={{ background: s.color }} />
+          {s.label}
+        </li>
+      ))}
+    </ul>
+  );
+}b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"toc":[{"depth":2,"url":"#default","title":"Default"},{"depth":2,"url":"#indicator","title":"Indicator"},{"depth":2,"url":"#specification","title":"Specification"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$15","main":"$17","popover":"$18"},"footer":"$19"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Charts"}],["$","$L1a",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Tooltip"}],["$","$L1b",null,{"className":"mb-0 text-base font-light","children":"차트에 마우스를 올렸을 때 그 자리의 값을 보여 줍니다."}],null,["$","$L1c",null,{"className":"-mt-4","children":[["$","$L1d",null,{"as":"h2","id":"default","children":"Default"}],"\n",["$","p",null,{"children":"맨 위에 날짜와 시각을, 그 아래에 계열별 값을 적습니다. 값은 계열 색으로 칠합니다."}],"\n",["$","$L1e",null,{"files":[{"title":"tooltip-default.tsx","code":"\"use client\";\n\nimport { LineChart } from \"@/components/fk/charts/LineChart\";\n\n// 아직 오지 않은 시각은 null — 선이 그 앞에서 끝난다\nconst today = [180, 170, 160, 190, 420, 610, 580, 540, null, null, null, null];\nconst yesterday = [170, 165, 150, 180, 380, 520, 500, 560, 530, 390, 260, 200];\nconst data = today.map((value, i) => ({ time: `${String(i * 2).padStart(2, \"0\")}:00`, today: value, yesterday: yesterday[i] }));\n\n// tooltipIndex: 툴팁을 늘 열어 둘 자리. 실제 화면에서는 빼고 쓴다.\nexport default function TooltipDefault() {\n  return (\n    <LineChart\n      tooltipIndex={5}\n      data={data}\n      xKey=\"time\"\n      unit=\"ms\"\n      date=\"2026-03-17\"\n      series={[\n        { key: \"today\", label: \"오늘\", color: \"var(--graph-comparison-02)\", width: 3 },\n        { key: \"yesterday\", label: \"어제\", color: \"var(--graph-comparison-01)\", width: 1, tooltipColor: \"var(--cn-60)\" },\n      ]}\n    />\n  );\n}"},{"title":"ChartTooltip.tsx","code":"$1f"},{"title":"LineChart.tsx","code":"$20"},{"title":"chart-theme.tsx","code":"$21"}],"figma":"4282-42416","autoHeight":false,"children":"$L22"}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27"]}]]}],["$L28","$L29","$L2a","$L2b","$L2c","$L2d"],"$L2e"]}],"p":"$@2f","v":null,"s":"$a"}}]]
+2:[["children",{"s":{"n":"slug","t":"c","k":"charts/tooltip","s":["blocks-view","fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L31",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$34",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tooltip — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"차트에 마우스를 올렸을 때 그 자리의 값을 보여 줍니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L35","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@36","v":null,"s":"$a"}},"a":"$@37","u":"$@38","b":"-pqq3Ukx5Ifa2O412Hi6Z"}
+39:I[61685,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"default"]
+3e:I[97367,["$4","$5"],"OutletBoundary"]
+:HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
+:HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
+22:["$","$L39",null,{}]
+23:["$","$L1d",null,{"as":"h2","id":"indicator","children":"Indicator"}]
+24:["$","p",null,{"children":"이름 앞에 색 네모를 붙입니다. 계열이 셋 이상이라 글자색만으로 구분하기 어려울 때 씁니다."}]
+3a:T8a2,import { cn } from "@/components/fk/utils";
+
+// Figma Component / DataDisplay / Chart_Tooltip(4282:42416, 2026-12-23) — 차트에 마우스를 올리면 나오는 값 정보.
+// bg/tooltip(라이트·다크 모두 cn-20이라 글자는 원색 변수 그대로), 모서리 4, padding 4, 세로 gap 4.
+// - 시각: number/xs-light(Roboto Light 10/12), Palette/Cool Neutral/60
+// - 계열 줄(사이 4): 이름 label/xs-light(Pretendard Light 10), Cool Neutral/97 · 값 Roboto Bold 10, 계열 색(오늘 graph/comparison-02, 어제 Cool Neutral/60)
+//   Figma는 이름과 값 사이를 고정 간격(58·53)으로 띄웠는데, 숫자 자릿수가 바뀌어도 값이 오른쪽 끝에 맞게 양 끝 정렬로 옮김.
+// - color: 계열 색(CSS 색). indicator가 없으면 값 글자를, 있으면 이름 앞 네모(8×8)를 그 색으로 칠한다. 네모가 있으면 값은 Cool Neutral/97.
+export type ChartTooltipRow = { label: string; value: string | number; valueClassName?: string; color?: string };
+
+export function ChartTooltip({
+  time,
+  rows,
+  indicator = false,
+  className,
+}: {
+  time?: string;
+  rows: ChartTooltipRow[];
+  indicator?: boolean;
+  className?: string;
+}) {
+  return (
+    <div role="tooltip" className={cn("inline-flex min-w-24.75 flex-col gap-1 rounded-[4px] bg-bg-tooltip p-1", className)}>
+      {time && <span className="type-number-xs-light whitespace-nowrap text-cn-60">{time}</span>}
+      <div className="flex flex-col gap-1">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-center justify-between gap-4">
+            <span className="flex items-center gap-1 type-label-xs-light whitespace-nowrap text-cn-97">
+              {indicator && <span className="size-2 shrink-0 rounded-[2px]" style={{ background: row.color }} />}
+              {row.label}
+            </span>
+            <span
+              className={cn("font-numeric text-[10px] leading-3 font-bold whitespace-nowrap", row.valueClassName ?? (indicator ? "text-cn-97" : "text-cn-60"))}
+              style={indicator ? undefined : { color: row.color }}
+            >
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}3b:T956,"use client";
+
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+
+import { ChartLegend, CURSOR, formatNumber, GRID, MARGIN, tooltipContent, X_AXIS, Y_AXIS, type ChartSeries } from "@/components/fk/charts/chart-theme";
+
+// 시간에 따른 변화를 선으로 보여 준다. fill을 켜면 선 아래를 채운다(영역 차트를 따로 두지 않는다).
+// 먼저 적은 계열이 맨 위에 그려지고, 툴팁과 범례에서도 먼저 나온다. 부모의 높이를 채운다.
+export function LineChart({
+  data,
+  xKey,
+  series,
+  fill = false,
+  unit,
+  date,
+  tooltipIndicator = false,
+  tooltipIndex,
+}: {
+  data: Record<string, string | number | null>[];
+  xKey: string;
+  series: ChartSeries[];
+  fill?: boolean;
+  unit?: string;
+  // 툴팁의 시각 앞에 붙는 날짜(예: 2026-03-17)
+  date?: string;
+  // 툴팁 이름 앞에 계열 색 네모를 붙인다
+  tooltipIndicator?: boolean;
+  // 툴팁을 늘 열어 둘 자리(0부터). 문서처럼 툴팁을 보여 줄 때만 쓴다
+  tooltipIndex?: number;
+}) {
+  return (
+    <div className="flex size-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={MARGIN}>
+            <CartesianGrid {...GRID} />
+            <XAxis dataKey={xKey} {...X_AXIS} />
+            <YAxis tickFormatter={formatNumber} {...Y_AXIS} />
+            <Tooltip
+              isAnimationActive={false}
+              cursor={CURSOR}
+              active={tooltipIndex === undefined ? undefined : true}
+              defaultIndex={tooltipIndex}
+              content={tooltipContent({ series, unit, date, indicator: tooltipIndicator })}
+            />
+            {[...series].reverse().map((s) => (
+              <Area
+                key={s.key}
+                dataKey={s.key}
+                type="linear"
+                stroke={s.color}
+                strokeWidth={s.width ?? 2}
+                fill={fill ? s.color : "none"}
+                fillOpacity={0.2}
+                activeDot={{ r: 4, fill: s.color, stroke: "var(--background)", strokeWidth: 2 }}
+                isAnimationActive={false}
+              />
+            ))}
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+      {series.length > 1 && <ChartLegend series={series} />}
+    </div>
+  );
+}3c:Tc12,import type { ReactNode } from "react";
+
+import { ChartTooltip } from "@/components/fk/charts/ChartTooltip";
+
+// Recharts 차트(Line·Bar·Pie·Radial)가 같이 쓰는 기준. 값은 Figma Chart_Background·Chart_GridLine 원본과 같다.
+// 다른 차트 라이브러리를 쓸 때도 이 색·굵기·글자를 그대로 맞춘다.
+
+// 계열: key = 데이터에서 읽을 이름, color = 토큰 변수. 툴팁과 범례는 적은 순서대로 나온다.
+// tooltipColor: 툴팁 값 글자색이 선 색과 다를 때(Figma 툴팁의 어제 값 = Cool Neutral/60)
+export type ChartSeries = { key: string; label: string; color: string; width?: number; tooltipColor?: string };
+
+// 축 글자: number/xs-light(Roboto Light 10), text/subtle. 축 선과 눈금은 그리지 않는다.
+export const AXIS = {
+  axisLine: false,
+  tickLine: false,
+  tick: { fill: "var(--text-subtle)", fontFamily: "var(--font-numeric)", fontSize: 10, fontWeight: 300 },
+} as const;
+export const X_AXIS = { ...AXIS, tickMargin: 6, height: 20, minTickGap: 8 } as const;
+export const Y_AXIS = { ...AXIS, tickMargin: 4, width: 36, tickCount: 5 } as const;
+
+// 가로 격자선: border/faint, 0.5px
+export const GRID = { vertical: false, stroke: "var(--border-faint)", strokeWidth: 0.5 } as const;
+export const MARGIN = { top: 8, right: 8, bottom: 0, left: 0 } as const;
+
+// 마우스가 있는 자리의 세로 안내선: border/subtle, 1px
+export const CURSOR = { stroke: "var(--border-subtle)", strokeWidth: 1, fill: "none" } as const;
+
+export const formatNumber = (value: number) => value.toLocaleString("ko-KR");
+
+// Recharts <Tooltip content={…}>에 넣는 우리 툴팁
+// date를 주면 축 이름 앞에 날짜를 붙인다(Figma 툴팁 "2026-03-17 14:20:00")
+export function tooltipContent({ series, unit = "", indicator, date }: { series: ChartSeries[]; unit?: string; indicator?: boolean; date?: string }) {
+  return function Content({ active, label, payload }: { active?: boolean; label?: ReactNode; payload?: readonly { dataKey?: unknown; value?: unknown }[] }) {
+    if (!active || !payload?.length) return null;
+    return (
+      <ChartTooltip
+        time={date ? `${date} ${label}:00` : String(label)}
+        indicator={indicator}
+        rows={series.map((s) => {
+          const value = payload.find((p) => p.dataKey === s.key)?.value;
+          return { label: s.label, color: indicator ? s.color : (s.tooltipColor ?? s.color), value: typeof value === "number" ? `${formatNumber(value)}${unit}` : "-" };
+        })}
+      />
+    );
+  };
+}
+
+// 범례: 네모 8 + 이름(label/xs-light 10 대신 읽기 쉬운 body/sm). 계열이 둘 이상일 때만 쓴다.
+export function ChartLegend({ series }: { series: ChartSeries[] }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-2">
+      {series.map((s) => (
+        <li key={s.key} className="flex items-center gap-1.5 text-xs font-light text-text-subtle">
+          <span className="size-2 shrink-0 rounded-[2px]" style={{ background: s.color }} />
+          {s.label}
+        </li>
+      ))}
+    </ul>
+  );
+}25:["$","$L1e",null,{"files":[{"title":"tooltip-indicator.tsx","code":"\"use client\";\n\nimport { LineChart } from \"@/components/fk/charts/LineChart\";\n\n// 아직 오지 않은 시각은 null — 선이 그 앞에서 끝난다\nconst today = [180, 170, 160, 190, 420, 610, 580, 540, null, null, null, null];\nconst yesterday = [170, 165, 150, 180, 380, 520, 500, 560, 530, 390, 260, 200];\nconst data = today.map((value, i) => ({ time: `${String(i * 2).padStart(2, \"0\")}:00`, today: value, yesterday: yesterday[i] }));\n\n// tooltipIndex: 툴팁을 늘 열어 둘 자리. 실제 화면에서는 빼고 쓴다.\nexport default function TooltipIndicator() {\n  return (\n    <LineChart\n      tooltipIndicator\n      tooltipIndex={5}\n      data={data}\n      xKey=\"time\"\n      unit=\"ms\"\n      date=\"2026-03-17\"\n      series={[\n        { key: \"today\", label: \"오늘\", color: \"var(--graph-comparison-02)\", width: 3 },\n        { key: \"yesterday\", label: \"어제\", color: \"var(--graph-comparison-01)\", width: 1, tooltipColor: \"var(--cn-60)\" },\n      ]}\n    />\n  );\n}"},{"title":"ChartTooltip.tsx","code":"$3a"},{"title":"LineChart.tsx","code":"$3b"},{"title":"chart-theme.tsx","code":"$3c"}],"autoHeight":false,"children":"$L3d"}]
+26:["$","$L1d",null,{"as":"h2","id":"specification","children":"Specification"}]
+27:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Name","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"Value","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"배경","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["$","code",null,{"children":"$$color.bg.tooltip"}],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"순서","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"날짜와 시각, 그 아래 오늘, 어제","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"값 색","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["오늘 ",["$","code",null,{"children":"$$color.graphic.graph.comparison-02"}],", 어제 ",["$","code",null,{"children":"$$color.cn.60"}]],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"값","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"오른쪽 끝에 맞추고, 단위를 붙입니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"색 네모","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"8px","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+28:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
+29:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
+2a:["$","script","script-0",{"src":"/_next/static/chunks/1cad3wr80mbal.js","async":true}]
+2b:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
+2c:["$","script","script-2",{"src":"/_next/static/chunks/30u3a3d25cejy.js","async":true}]
+2d:["$","script","script-3",{"src":"/_next/static/chunks/0q0ka__-8nizz.js","async":true}]
+2e:["$","$L3e",null,{"children":["$","$34",null,{"name":"Next.MetadataOutlet","children":"$@3f"}]}]
+38:true
+40:I[13774,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"default"]
+a:300
+3d:["$","$L40",null,{}]
+3f:null
+a:C
+37:0
+8:"$undefined"
+36:"$undefined"
+2f:"$undefined"

@@ -1,0 +1,218 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0ufxpcqb0jajx.js"
+5:"/_next/static/chunks/0y09lt3o38dae.js"
+6:I[39756,["$4","$5"],"default"]
+7:I[37457,["$4","$5"],"default"]
+c:"/_next/static/chunks/37vshdvduz6xc.js"
+d:"/_next/static/chunks/2zbk86_jqfyzs.js"
+e:"/_next/static/chunks/3f5h555lesj96.js"
+f:"/_next/static/chunks/1cad3wr80mbal.js"
+10:"/_next/static/chunks/0yxem6sg8na1w.js"
+11:"/_next/static/chunks/30u3a3d25cejy.js"
+12:"/_next/static/chunks/0q0ka__-8nizz.js"
+13:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsPage"]
+14:"TabAwareTOCProvider"
+15:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$14"]
+16:"SiteTableOfContents"
+17:I[57116,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$16"]
+18:I[63669,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"TOCPopover"]
+19:I[71164,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsFooter"]
+1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsTitle"]
+1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsDescription"]
+1c:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsBody"]
+1d:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"Heading"]
+1e:I[20222,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"ChartPreviewBox"]
+2d:"ViewportBoundary"
+2e:I[97367,["$4","$5"],"$2d"]
+2f:"MetadataBoundary"
+30:I[97367,["$4","$5"],"$2f"]
+31:"$Sreact.suspense"
+32:I[27201,["$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+1f:Taee,"use client";
+
+import { Pie, PieChart as RechartsPieChart, ResponsiveContainer, Sector, Tooltip, type PieSectorShapeProps } from "recharts";
+
+import { formatNumber } from "@/components/fk/charts/chart-theme";
+import { ChartTooltip } from "@/components/fk/charts/ChartTooltip";
+
+export type PieItem = { name: string; value: number; color: string };
+
+// 전체에서 차지하는 비율. 범례에 값과 비율을 함께 적어, 마우스를 올리지 않아도 수치를 읽을 수 있다.
+// 칸이 좁으면(384px 미만) 범례가 파이 아래로 내려간다. 부모의 높이를 채운다.
+export function PieChart({ data, unit = "" }: { data: PieItem[]; unit?: string }) {
+  const total = data.reduce((sum, d) => sum + d.value, 0);
+  const percent = (value: number) => `${total ? Math.round((value / total) * 100) : 0}%`;
+  return (
+    <div className="@container size-full">
+      <div className="flex size-full flex-col items-center justify-center gap-4 @sm:flex-row @sm:gap-8">
+        <div className="aspect-square min-h-0 flex-1 @sm:h-full @sm:max-h-60 @sm:flex-none">
+          <ResponsiveContainer width="100%" height="100%">
+            <RechartsPieChart>
+              <Tooltip
+                isAnimationActive={false}
+                content={({ active, payload }) => {
+                  const item = payload?.[0]?.payload as PieItem | undefined;
+                  if (!active || !item) return null;
+                  return <ChartTooltip rows={[{ label: item.name, color: item.color, value: `${formatNumber(item.value)}${unit}` }]} />;
+                }}
+              />
+              <Pie
+                data={data}
+                dataKey="value"
+                nameKey="name"
+                outerRadius="100%"
+                startAngle={90}
+                endAngle={-270}
+                stroke="none"
+                isAnimationActive={false}
+                shape={(props: PieSectorShapeProps) => <Sector {...props} fill={(props.payload as PieItem).color} />}
+              />
+            </RechartsPieChart>
+          </ResponsiveContainer>
+        </div>
+        <ul className="flex w-full max-w-60 flex-col gap-2">
+          {data.map((d) => (
+            <li key={d.name} className="flex items-center gap-2 text-xs">
+              <span className="size-2 shrink-0 rounded-[2px]" style={{ background: d.color }} />
+              <span className="min-w-0 flex-1 truncate font-light text-text-subtle">{d.name}</span>
+              <span className="font-numeric font-medium text-text-normal">
+                {formatNumber(d.value)}
+                {unit}
+              </span>
+              <span className="w-8 text-right font-numeric font-light text-text-subtle">{percent(d.value)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}20:Tc12,import type { ReactNode } from "react";
+
+import { ChartTooltip } from "@/components/fk/charts/ChartTooltip";
+
+// Recharts 차트(Line·Bar·Pie·Radial)가 같이 쓰는 기준. 값은 Figma Chart_Background·Chart_GridLine 원본과 같다.
+// 다른 차트 라이브러리를 쓸 때도 이 색·굵기·글자를 그대로 맞춘다.
+
+// 계열: key = 데이터에서 읽을 이름, color = 토큰 변수. 툴팁과 범례는 적은 순서대로 나온다.
+// tooltipColor: 툴팁 값 글자색이 선 색과 다를 때(Figma 툴팁의 어제 값 = Cool Neutral/60)
+export type ChartSeries = { key: string; label: string; color: string; width?: number; tooltipColor?: string };
+
+// 축 글자: number/xs-light(Roboto Light 10), text/subtle. 축 선과 눈금은 그리지 않는다.
+export const AXIS = {
+  axisLine: false,
+  tickLine: false,
+  tick: { fill: "var(--text-subtle)", fontFamily: "var(--font-numeric)", fontSize: 10, fontWeight: 300 },
+} as const;
+export const X_AXIS = { ...AXIS, tickMargin: 6, height: 20, minTickGap: 8 } as const;
+export const Y_AXIS = { ...AXIS, tickMargin: 4, width: 36, tickCount: 5 } as const;
+
+// 가로 격자선: border/faint, 0.5px
+export const GRID = { vertical: false, stroke: "var(--border-faint)", strokeWidth: 0.5 } as const;
+export const MARGIN = { top: 8, right: 8, bottom: 0, left: 0 } as const;
+
+// 마우스가 있는 자리의 세로 안내선: border/subtle, 1px
+export const CURSOR = { stroke: "var(--border-subtle)", strokeWidth: 1, fill: "none" } as const;
+
+export const formatNumber = (value: number) => value.toLocaleString("ko-KR");
+
+// Recharts <Tooltip content={…}>에 넣는 우리 툴팁
+// date를 주면 축 이름 앞에 날짜를 붙인다(Figma 툴팁 "2026-03-17 14:20:00")
+export function tooltipContent({ series, unit = "", indicator, date }: { series: ChartSeries[]; unit?: string; indicator?: boolean; date?: string }) {
+  return function Content({ active, label, payload }: { active?: boolean; label?: ReactNode; payload?: readonly { dataKey?: unknown; value?: unknown }[] }) {
+    if (!active || !payload?.length) return null;
+    return (
+      <ChartTooltip
+        time={date ? `${date} ${label}:00` : String(label)}
+        indicator={indicator}
+        rows={series.map((s) => {
+          const value = payload.find((p) => p.dataKey === s.key)?.value;
+          return { label: s.label, color: indicator ? s.color : (s.tooltipColor ?? s.color), value: typeof value === "number" ? `${formatNumber(value)}${unit}` : "-" };
+        })}
+      />
+    );
+  };
+}
+
+// 범례: 네모 8 + 이름(label/xs-light 10 대신 읽기 쉬운 body/sm). 계열이 둘 이상일 때만 쓴다.
+export function ChartLegend({ series }: { series: ChartSeries[] }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-2">
+      {series.map((s) => (
+        <li key={s.key} className="flex items-center gap-1.5 text-xs font-light text-text-subtle">
+          <span className="size-2 shrink-0 rounded-[2px]" style={{ background: s.color }} />
+          {s.label}
+        </li>
+      ))}
+    </ul>
+  );
+}21:T8a2,import { cn } from "@/components/fk/utils";
+
+// Figma Component / DataDisplay / Chart_Tooltip(4282:42416, 2026-12-23) — 차트에 마우스를 올리면 나오는 값 정보.
+// bg/tooltip(라이트·다크 모두 cn-20이라 글자는 원색 변수 그대로), 모서리 4, padding 4, 세로 gap 4.
+// - 시각: number/xs-light(Roboto Light 10/12), Palette/Cool Neutral/60
+// - 계열 줄(사이 4): 이름 label/xs-light(Pretendard Light 10), Cool Neutral/97 · 값 Roboto Bold 10, 계열 색(오늘 graph/comparison-02, 어제 Cool Neutral/60)
+//   Figma는 이름과 값 사이를 고정 간격(58·53)으로 띄웠는데, 숫자 자릿수가 바뀌어도 값이 오른쪽 끝에 맞게 양 끝 정렬로 옮김.
+// - color: 계열 색(CSS 색). indicator가 없으면 값 글자를, 있으면 이름 앞 네모(8×8)를 그 색으로 칠한다. 네모가 있으면 값은 Cool Neutral/97.
+export type ChartTooltipRow = { label: string; value: string | number; valueClassName?: string; color?: string };
+
+export function ChartTooltip({
+  time,
+  rows,
+  indicator = false,
+  className,
+}: {
+  time?: string;
+  rows: ChartTooltipRow[];
+  indicator?: boolean;
+  className?: string;
+}) {
+  return (
+    <div role="tooltip" className={cn("inline-flex min-w-24.75 flex-col gap-1 rounded-[4px] bg-bg-tooltip p-1", className)}>
+      {time && <span className="type-number-xs-light whitespace-nowrap text-cn-60">{time}</span>}
+      <div className="flex flex-col gap-1">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-center justify-between gap-4">
+            <span className="flex items-center gap-1 type-label-xs-light whitespace-nowrap text-cn-97">
+              {indicator && <span className="size-2 shrink-0 rounded-[2px]" style={{ background: row.color }} />}
+              {row.label}
+            </span>
+            <span
+              className={cn("font-numeric text-[10px] leading-3 font-bold whitespace-nowrap", row.valueClassName ?? (indicator ? "text-cn-97" : "text-cn-60"))}
+              style={indicator ? undefined : { color: row.color }}
+            >
+              {row.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"toc":[{"depth":2,"url":"#default","title":"Default"},{"depth":2,"url":"#specification","title":"Specification"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$15","main":"$17","popover":"$18"},"footer":"$19"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Charts"}],["$","$L1a",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"Pie"}],["$","$L1b",null,{"className":"mb-0 text-base font-light","children":"전체에서 각 항목이 차지하는 비율을 볼 때 씁니다."}],null,["$","$L1c",null,{"className":"-mt-4","children":[["$","$L1d",null,{"as":"h2","id":"default","children":"Default"}],"\n",["$","p",null,{"children":"범례에 값과 비율을 함께 적어, 마우스를 올리지 않아도 수치를 읽을 수 있습니다."}],"\n",["$","$L1e",null,{"files":[{"title":"pie-default.tsx","code":"\"use client\";\n\nimport { PieChart } from \"@/components/fk/charts/PieChart\";\n\nconst data = [\n  { name: \"민원 신청\", value: 4800, color: \"var(--object-010)\" },\n  { name: \"증명서 발급\", value: 3600, color: \"var(--object-004)\" },\n  { name: \"통합 로그인\", value: 2400, color: \"var(--object-014)\" },\n  { name: \"기타\", value: 1200, color: \"var(--object-001)\" },\n];\n\nexport default function PieDefault() {\n  return <PieChart data={data} unit=\"건\" />;\n}"},{"title":"PieChart.tsx","code":"$1f"},{"title":"chart-theme.tsx","code":"$20"},{"title":"ChartTooltip.tsx","code":"$21"}],"autoHeight":false,"children":"$L22"}],"\n","$L23","\n","$L24"]}]]}],["$L25","$L26","$L27","$L28","$L29","$L2a"],"$L2b"]}],"p":"$@2c","v":null,"s":"$a"}}]]
+2:[["children",{"s":{"n":"slug","t":"c","k":"charts/pie","s":["blocks-view","fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L30",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$31",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pie — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"전체에서 각 항목이 차지하는 비율을 볼 때 씁니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L32","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@33","v":null,"s":"$a"}},"a":"$@34","u":"$@35","b":"-pqq3Ukx5Ifa2O412Hi6Z"}
+36:I[23693,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"default"]
+37:I[97367,["$4","$5"],"OutletBoundary"]
+:HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
+:HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
+22:["$","$L36",null,{}]
+23:["$","$L1d",null,{"as":"h2","id":"specification","children":"Specification"}]
+24:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Name","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"Value","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"조각 색","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":[["$","code",null,{"children":"$$color.graphic.object.010"}],", ",["$","code",null,{"children":"$$color.graphic.object.004"}],", ",["$","code",null,{"children":"$$color.graphic.object.014"}],", ",["$","code",null,{"children":"$$color.graphic.object.007"}]," 순서. 맞닿는 조각의 색이 뚜렷이 다르게 고른 순서입니다."],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"기타","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["$","code",null,{"children":"$$color.graphic.object.001"}],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"조각 순서","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"위쪽에서 시작해 시계 방향으로 큰 값부터. 기타는 마지막","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"조각 개수","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"기타까지 5개. 나머지는 기타로 묶습니다.","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"범례","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"이름, 값, 비율","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+25:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
+26:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
+27:["$","script","script-0",{"src":"/_next/static/chunks/1cad3wr80mbal.js","async":true}]
+28:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
+29:["$","script","script-2",{"src":"/_next/static/chunks/30u3a3d25cejy.js","async":true}]
+2a:["$","script","script-3",{"src":"/_next/static/chunks/0q0ka__-8nizz.js","async":true}]
+2b:["$","$L37",null,{"children":["$","$31",null,{"name":"Next.MetadataOutlet","children":"$@38"}]}]
+35:true
+a:300
+38:null
+a:C
+34:0
+8:"$undefined"
+33:"$undefined"
+2c:"$undefined"

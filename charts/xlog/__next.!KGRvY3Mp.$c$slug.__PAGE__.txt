@@ -1,0 +1,193 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0ufxpcqb0jajx.js"
+5:"/_next/static/chunks/0y09lt3o38dae.js"
+6:I[39756,["$4","$5"],"default"]
+7:I[37457,["$4","$5"],"default"]
+c:"/_next/static/chunks/37vshdvduz6xc.js"
+d:"/_next/static/chunks/2zbk86_jqfyzs.js"
+e:"/_next/static/chunks/3f5h555lesj96.js"
+f:"/_next/static/chunks/1cad3wr80mbal.js"
+10:"/_next/static/chunks/0yxem6sg8na1w.js"
+11:"/_next/static/chunks/30u3a3d25cejy.js"
+12:"/_next/static/chunks/0q0ka__-8nizz.js"
+13:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsPage"]
+14:"TabAwareTOCProvider"
+15:I[20026,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$14"]
+16:"SiteTableOfContents"
+17:I[57116,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"$16"]
+18:I[63669,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"TOCPopover"]
+19:I[71164,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsFooter"]
+1a:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsTitle"]
+1b:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsDescription"]
+1c:I[46830,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"DocsBody"]
+1d:I[94157,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"Heading"]
+1e:I[20222,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"ChartPreviewBox"]
+2d:"ViewportBoundary"
+2e:I[97367,["$4","$5"],"$2d"]
+2f:"MetadataBoundary"
+30:I[97367,["$4","$5"],"$2f"]
+31:"$Sreact.suspense"
+32:I[27201,["$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+1f:T1273,"use client";
+
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+
+// Figma Pattern / DataVisualization / Chart_Xlog(3437:36749): 완료된 요청을 응답 시간에 따라 점으로 찍는 차트.
+// 드래그하면 영역(Chart_SelectArea 4284:42415: 면 bg/hover, 테두리 border/highlights 2px)이 잡히고 그 안의 점만 진하게 남는다. 클릭하면 해제.
+// 점이 많아서 캔버스 한 장에 그린다. 색은 latency 변수를 읽어 쓰므로 라이트·다크를 따라간다.
+export type XlogLevel = "fast" | "normal" | "slow" | "very-slow" | "error" | "async";
+// x·y = 차트 칸 안 위치(%), 왼쪽 위가 0
+export type XlogPoint = { x: number; y: number; level: XlogLevel };
+type Box = { x0: number; y0: number; x1: number; y1: number };
+
+// 점 모양: 8.1×8.1 둥근 ×(Figma 벡터 경로)
+const MARK =
+  "M 7.651 0.445 C 7.058 -0.148 6.097 -0.148 5.504 0.445 L 4.048 1.9 L 2.592 0.445 C 1.999 -0.148 1.038 -0.148 0.445 0.445 C -0.148 1.038 -0.148 1.999 0.445 2.592 L 1.9 4.048 L 0.445 5.504 C -0.148 6.097 -0.148 7.058 0.445 7.651 C 1.038 8.244 1.999 8.244 2.592 7.651 L 4.048 6.196 L 5.504 7.651 C 6.097 8.244 7.058 8.244 7.651 7.651 C 8.244 7.058 8.244 6.097 7.651 5.504 L 6.196 4.048 L 7.651 2.592 C 8.244 1.999 8.244 1.038 7.651 0.445 Z";
+const MARK_SIZE = 8.1;
+
+const normalize = (b: Box) => ({ left: Math.min(b.x0, b.x1), top: Math.min(b.y0, b.y1), right: Math.max(b.x0, b.x1), bottom: Math.max(b.y0, b.y1) });
+
+export function Xlog({ points }: { points: XlogPoint[] }) {
+  const area = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [drag, setDrag] = useState<Box | null>(null);
+  const [selected, setSelected] = useState<Box | null>(null);
+
+  useEffect(() => {
+    const el = area.current;
+    const cv = canvas.current;
+    const ctx = cv?.getContext("2d");
+    if (!el || !cv || !ctx) return;
+    const mark = new Path2D(MARK);
+    const draw = () => {
+      // clientWidth: 미리보기처럼 화면을 통째로 줄여 보여 줘도 점 크기 비율이 그대로다(getBoundingClientRect는 줄어든 크기)
+      const width = el.clientWidth;
+      const height = el.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(width * dpr);
+      cv.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const css = getComputedStyle(el);
+      const colors: Partial<Record<XlogLevel, string>> = {};
+      const s = selected && normalize(selected);
+      for (const p of points) {
+        ctx.fillStyle = colors[p.level] ??= css.getPropertyValue(`--latency-${p.level}`).trim();
+        ctx.globalAlpha = !s || (p.x >= s.left && p.x <= s.right && p.y >= s.top && p.y <= s.bottom) ? 1 : 0.2;
+        ctx.save();
+        ctx.translate((p.x / 100) * width - MARK_SIZE / 2, (p.y / 100) * height - MARK_SIZE / 2);
+        ctx.fill(mark);
+        ctx.restore();
+      }
+    };
+    draw();
+    const resize = new ResizeObserver(draw);
+    resize.observe(el);
+    // 라이트·다크를 바꾸면 새 색으로 다시 그린다
+    const theme = new MutationObserver(draw);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      resize.disconnect();
+      theme.disconnect();
+    };
+  }, [points, selected]);
+
+  const toPercent = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
+  };
+  const active = drag ?? selected;
+  const box = active && normalize(active);
+
+  return (
+    <div
+      ref={area}
+      aria-label="Xlog — 드래그해서 영역 선택"
+      className="relative size-full cursor-crosshair select-none"
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const p = toPercent(e);
+        setSelected(null);
+        setDrag({ x0: p.x, y0: p.y, x1: p.x, y1: p.y });
+      }}
+      onPointerMove={(e) => {
+        if (!drag) return;
+        const p = toPercent(e);
+        setDrag({ ...drag, x1: p.x, y1: p.y });
+      }}
+      onPointerUp={() => {
+        if (drag && Math.abs(drag.x1 - drag.x0) > 0.5 && Math.abs(drag.y1 - drag.y0) > 0.5) setSelected(drag);
+        setDrag(null);
+      }}
+    >
+      <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
+      {box && (
+        <div
+          className="pointer-events-none absolute border-2 border-border-highlights bg-bg-hover"
+          style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.right - box.left}%`, height: `${box.bottom - box.top}%` }}
+        />
+      )}
+    </div>
+  );
+}20:T592,import type { ReactNode } from "react";
+
+// 직접 그리는 차트(XLog·Heatmap)의 축과 격자. 글자와 선은 chart-theme.tsx의 축·격자와 같은 기준이다.
+// yLabels는 위에서 아래로, xLabels는 왼쪽에서 오른쪽으로 적는다. children이 그림 칸을 채운다.
+export function ChartFrame({ yLabels, xLabels, children }: { yLabels: string[]; xLabels: string[]; children: ReactNode }) {
+  const text = "font-numeric type-number-xs-light text-text-subtle";
+  return (
+    <div className="grid size-full grid-cols-[auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-x-2 gap-y-1.5 pt-1.5">
+      <div className="flex flex-col justify-between text-right">
+        {yLabels.map((label) => (
+          <span key={label} className={`${text} flex h-0 items-center justify-end`}>
+            {label}
+          </span>
+        ))}
+      </div>
+      <div className="relative">
+        <div aria-hidden className="absolute inset-0 flex flex-col justify-between">
+          {yLabels.map((label) => (
+            <span key={label} className="h-0 border-t-thin border-border-faint" />
+          ))}
+        </div>
+        <div className="absolute inset-0">{children}</div>
+      </div>
+      <div className="col-start-2 flex justify-between">
+        {xLabels.map((label) => (
+          <span key={label} className={text}>
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"toc":[{"depth":2,"url":"#default","title":"Default"},{"depth":2,"url":"#specification","title":"Specification"}],"full":false,"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true},"tableOfContentPopover":{"enabled":false},"slots":{"toc":{"provider":"$15","main":"$17","popover":"$18"},"footer":"$19"},"className":"px-4 pb-14 md:px-6 xl:px-8 *:mx-auto *:w-full *:max-w-(--doc-content-width)!","footer":{"className":"[&>a]:rounded-12"},"children":[["$","p",null,{"className":"text-sm text-fd-muted-foreground","children":"Charts"}],["$","$L1a",null,{"className":"text-[2rem] leading-[1.1] font-bold tracking-tight md:text-[3rem] xl:text-[3.75rem]","children":"XLog"}],["$","$L1b",null,{"className":"mb-0 text-base font-light","children":"완료된 요청을 하나씩 점으로 찍어, 느린 요청을 찾을 때 씁니다."}],null,["$","$L1c",null,{"className":"-mt-4","children":[["$","$L1d",null,{"as":"h2","id":"default","children":"Default"}],"\n",["$","p",null,{"children":"가로는 끝난 시각, 세로는 응답 시간입니다. 드래그하면 영역 안의 요청만 진하게 남고, 한 번 누르면 풀립니다."}],"\n",["$","$L1e",null,{"files":[{"title":"xlog-default.tsx","code":"\"use client\";\n\nimport { SAMPLE_XLOG } from \"@/components/fk/blocks/sample-data\";\nimport { ChartFrame } from \"@/components/fk/charts/ChartFrame\";\nimport { Xlog } from \"@/components/fk/charts/Xlog\";\n\n// points: { x, y, level }[] — x·y는 그림 칸 안 위치(%), 왼쪽 위가 0. level은 fast · normal · slow · very-slow · error · async\nexport default function XlogDefault() {\n  return (\n    <ChartFrame yLabels={[\"8초\", \"6초\", \"4초\", \"2초\", \"0초\"]} xLabels={[\"15:00\", \"15:10\", \"15:20\", \"15:30\", \"15:40\"]}>\n      <Xlog points={SAMPLE_XLOG} />\n    </ChartFrame>\n  );\n}"},{"title":"Xlog.tsx","code":"$1f"},{"title":"ChartFrame.tsx","code":"$20"}],"figma":"3437-36749","autoHeight":false,"children":"$L21"}],"\n","$L22","\n","$L23","\n","$L24"]}]]}],["$L25","$L26","$L27","$L28","$L29","$L2a"],"$L2b"]}],"p":"$@2c","v":null,"s":"$a"}}]]
+2:[["children",{"s":{"n":"slug","t":"c","k":"charts/xlog","s":["blocks-view","fonts"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+1:[["children",{"s":"(docs)","h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L30",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$31",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"XLog — FlowKat Design System"}],["$","meta","1",{"name":"description","content":"완료된 요청을 하나씩 점으로 찍어, 느린 요청을 찾을 때 씁니다."}],["$","meta","2",{"property":"og:title","content":"FlowKat Design System"}],["$","meta","3",{"property":"og:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","4",{"property":"og:url","content":"https://brand.flowkat.dev/"}],["$","meta","5",{"property":"og:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"FlowKat Design System"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FlowKat Design System"}],["$","meta","12",{"name":"twitter:description","content":"로그가 있다, 로그를 잇다."}],["$","meta","13",{"name":"twitter:image","content":"https://brand.flowkat.dev/og-image.png"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.39nn9brimyilz.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","15",{"rel":"icon","href":"/icon.svg?icon.02f8ul0hj6jy9.svg","sizes":"any","type":"image/svg+xml"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0cgxq31pl9ukx.png","sizes":"180x180","type":"image/png"}],["$","$L32","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@33","v":null,"s":"$a"}},"a":"$@34","u":"$@35","b":"-pqq3Ukx5Ifa2O412Hi6Z"}
+36:I[49950,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"default"]
+37:I[47873,["$4","$5","$c","$d","$e","$f","$10","$11","$12"],"default"]
+38:I[97367,["$4","$5"],"OutletBoundary"]
+:HL["/_next/static/chunks/2v5wlbiqhz38i.css","style"]
+:HL["/_next/static/chunks/0iaxnelvtqw2u.css","style"]
+21:["$","$L36",null,{}]
+22:["$","$L1d",null,{"as":"h2","id":"specification","children":"Specification"}]
+23:["$","div",null,{"className":"not-prose relative my-6 w-full overflow-x-auto","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Name","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}],["$","th",null,{"children":"Value","className":"px-4 py-2.5 text-left align-bottom font-medium break-keep"}]],"className":"border-b border-fd-border"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"점 색","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["응답 시간 구간에 따라 ",["$","code",null,{"children":"$$color.graphic.latency.fast"}],", ",["$","code",null,{"children":"$$color.graphic.latency.normal"}],", ",["$","code",null,{"children":"$$color.graphic.latency.slow"}],", ",["$","code",null,{"children":"$$color.graphic.latency.very-slow"}]],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"에러","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["$","code",null,{"children":"$$color.graphic.latency.error"}],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"비동기","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["$","code",null,{"children":"$$color.graphic.latency.async"}],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"점 크기","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":"8px","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}],["$","tr",null,{"children":[["$","td",null,{"children":"선택 영역","className":"px-4 py-3 align-middle break-keep wrap-anywhere"}],["$","td",null,{"children":["면 ",["$","code",null,{"children":"$$color.bg.hover"}],", 테두리 ",["$","code",null,{"children":"$$color.border.highlights"}]," 2px"],"className":"px-4 py-3 align-middle break-keep wrap-anywhere"}]],"className":"border-b border-fd-border"}]]}]],"className":"w-full border-collapse text-sm text-fd-foreground"}]}]
+24:["$","p",null,{"children":["점이 너무 많아 뭉쳐 보이면 ",["$","$L37",null,{"href":"/charts/heatmap/","children":"Heatmap"}],"을 씁니다."]}]
+25:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2v5wlbiqhz38i.css","precedence":"next"}]
+26:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0iaxnelvtqw2u.css","precedence":"next"}]
+27:["$","script","script-0",{"src":"/_next/static/chunks/1cad3wr80mbal.js","async":true}]
+28:["$","script","script-1",{"src":"/_next/static/chunks/0yxem6sg8na1w.js","async":true}]
+29:["$","script","script-2",{"src":"/_next/static/chunks/30u3a3d25cejy.js","async":true}]
+2a:["$","script","script-3",{"src":"/_next/static/chunks/0q0ka__-8nizz.js","async":true}]
+2b:["$","$L38",null,{"children":["$","$31",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+35:true
+a:300
+39:null
+a:C
+34:0
+8:"$undefined"
+33:"$undefined"
+2c:"$undefined"
